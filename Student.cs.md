@@ -30,7 +30,15 @@ The parameter raw_student_data is exactly what is says.<br />
 Each of the methods are described below. All four methods in the constructor are for translating raw_student_data to be usable.
 
 ### RemoveBackSide()
-Both sides of the Scantron card are read in when it is scanned. In the raw data each side is denoted by an "a" or a "b". Our example Scantron card's raw data is as follows:
-<details>
-`b3F33F0FF#F0#DF00#\\Fb033#Q0#\\Fa3F00F0FF#F0#DF00#\\Fb0033#P0#\\Fa3#S0#\\Fb0003#P0#\\Fa4F#H05#I0#[FEb3#S0#\\Fa4#G0F08#I0#\\Fb#T0#\\Fa33000F00034#I0#\\Fb#T0#\\Fa3303F#E05#I0#\\Fb#T0#\\Fa333000E003#J0#\\Fb#T0#\\Fa30F#F037#I0#\\Fb#T0#\\Fa300F#F07#I0#\\Fb#T0#\\Fa3#H0F4#I0#\\FaF#H047#I0#\\Fb#T0#\\Fa4334F00F#L0#\\Fb#T0#\\Fa433F#P0#\\Fb#T0#\\Fa33F#G0F00F#F0#\\Fb#T0#\\Fb#T0#\\Fa3D00F#O0#\\FaF3003#O0#\\Fb#T0#\\Fb#T0#\\Fa3000F#D0E#D0E#E0#\\Fb#T0#\\Fa300F#D0F#D0E#F0#\\Fb#T0#\\Fa30F#D0F#D0F#G0#\\Fb#T0#\\Fa0E#D0F#D0F#H0#\\FaF#D0F#D0F#I0#\\Fb#T0#\\Fb#T0#\\Fa#D0F#D0E#D0E#E0#\\Fb#T0#\\Fa000F#D0F#D0F#F0#\\Fb#T0#\\Fa00C#D0F#D0F#G0#\\Fb#T0#\\Fa0E#D0F#D0F#H0#\\FaF#D0F#D0F#I0#\\Fb#T0#\\Fb#T0#\\Fa#D0D#D0F#D0F#E0#\\Fb#T0#\\Fa000F#D0F#D0F#F0#\\Fb#T0#\\Fa30F#D0F#D0F#G0#\\Fb#S05#\\Fa0D#D0F#D0F#H0#\\FaE#D0D#D0E#H06#\\F$`
-</details>
+Both sides of the Scantron card are read in when it is scanned. This method removes the lines from the back side. More details can be found [here](https://github.com/prometheus1994/scantron-dev/wiki/Data-File-Format).<br />
+This method has a loop that runs while there are any b's in the data string. When it finds a b, it removes all data between it and the next a or end of the data string, including the b itself.<br />
+
+### Uncompress()
+This method uncompresses the data string. More details on how the compression algorithm works can be found [here](https://github.com/prometheus1994/scantron-dev/wiki/Data-File-Format).<br />
+This method has a loop that runs while there are any #'s in the data string. When it finds a #, it uncompresses the character two characters after it into the amount one character after it.
+
+### Format
+This method removes any unusable sections of the data string. More details one which parts are extraneous can be found [here](https://github.com/prometheus1994/scantron-dev/wiki/Data-File-Format).<br />
+This method splits raw_student_data into a list rather than into an array, because of a list's Remove() method.<br>
+The top two lines are removed. When the topmost/lowest index of a list is removed, the remaining elements of a list are shifted, so the 0 index is removed twice.<br />
+The WID section 
