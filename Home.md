@@ -4,7 +4,7 @@ This wiki contains an explanation on how this program interacts with the scantro
 
 ### Architecture
 
-[Data File Format]()
+[Data File Format](https://github.com/prometheus1994/scantron-dev/wiki/Data-File-Format)
 
 ### Classes
 
