@@ -2,6 +2,10 @@
 
 This wiki contains an explanation on how this program interacts with the scantron machines at the K-State IT Help Desk.
 
+### Architecture
+
+[Data File Format]()
+
 ### Classes
 
 [Program.cs](https://github.com/prometheus1994/scantron-dev/wiki/Program.cs)
