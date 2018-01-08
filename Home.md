@@ -5,5 +5,7 @@ This wiki contains an explanation on how this program interacts with the scantro
 ### Classes
 
 [Program.cs](https://github.com/prometheus1994/scantron-dev/wiki/Program.cs)
+
 [Scantron.cs](https://github.com/prometheus1994/scantron-dev/wiki/SCantron.cs)
+
 [Student.cs](https://github.com/prometheus1994/scantron-dev/wiki/Student.cs)
