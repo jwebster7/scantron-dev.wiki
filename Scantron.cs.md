@@ -18,4 +18,6 @@ The instruction text and which buttons are active at the start of the applicatio
 ### uxStart_Click()
 This is the event handler for when the start button is clicked.<br />
 The students list and raw_scantron_data are initialized and the serial port is open.<br />
-scantron.DataReceived activates when card data is sent from the Scantron machine.
+scantron.DataReceived activates when card data is sent from the Scantron machine. It calls the DataReceived method below to read in the data.<br />
+The start button is disabled, the instruction text is changed, and the stop button is enabled.
+### DataReceived()
