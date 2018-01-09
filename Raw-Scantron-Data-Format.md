@@ -1,6 +1,6 @@
-The scantron card look like this: picture
+The Scantron card looks like this: ![](https://i.imgur.com/BtIr22U.jpg)
 
-All code referencing the card is in that orientation. Explain the conversion of indexes and two-dimensional stuff
+All code referencing the card are in that orientation. Explain the conversion of indexes and two-dimensional stuff
 
 In the raw data each side is denoted by an "a" or a "b". Our example Scantron card's raw data is as follows:
 <details>
