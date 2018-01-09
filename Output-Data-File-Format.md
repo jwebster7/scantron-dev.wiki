@@ -1,1 +1,0 @@
-This page details the way the final output file is formatted to be uploaded to Canvas.<br />
