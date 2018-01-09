@@ -15,6 +15,12 @@ This object is used to read in the data stream from the Scantron machine. Its do
 ### raw_scantron_output
 The data read in by the serial port is translated into a string and stored here. It is exactly in order that the Scantron machine sends it and it not formatted in any way. There is an example that is directly below this field's declaration so any simple testing doesn't require running a card through the machine.
 
+### debug_header
+This is the header text that is displayed in the instruction textbox when debug mode is on.
+
+### debug
+This boolean states whether or not debug mode is on. If debug mode is on all buttons are always available and the instruction textbox displays the Scantron data as it changes during the program.
+
 
 ## Methods
 
@@ -40,4 +46,16 @@ The instruction text is changed, the start button is disabled, the stop button i
 
 ### uxCreateFile_Click()
 This is the event handler for when the create file button is clicked.<br />
-CreateStudents() is called
+CreateStudents() and WriteFile() are called.<br />
+The instruction text is changed, the start button is enabled, the stop button is disabled, and the create file button is disabled.
+
+### CreateStudents()
+The raw_scantron_data is split up by "$" and stored in the cards list. The cards list is then used to make the students list.
+
+### uxDebug_Click()
+This is the event handler for when the debug button is clicked.<br />
+If debug mode is off this method changes the font size to be smaller, adds a scrollbar, enables all button, and sets debug to true.<br />
+If debug mode is on this method changes the font size to be bigger, removes the scrollbar, changes buttons to their initialized enable states, and sets debug to false.
+
+### WriteFile()
+This method writes the info from the students list using the Student ToString() method. It brings up a dialog box so that user's can navigate to where they want to save their data file instead of typing in what their USB stick's drive letter is.
