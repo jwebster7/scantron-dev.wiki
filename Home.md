@@ -6,7 +6,7 @@ This wiki contains an explanation on how this program interacts with the scantro
 
 [Raw Scantron Data Format](https://github.com/prometheus1994/scantron-dev/wiki/Raw-Scantron-Data-Format)
 
-[Data File Format](https://github.com/prometheus1994/scantron-dev/wiki/Data-File-Format)
+[Output Data File Format](https://github.com/prometheus1994/scantron-dev/wiki/Data-File-Format)
 
 ### Classes
 
