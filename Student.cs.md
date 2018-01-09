@@ -54,3 +54,9 @@ The first bubbles to be read are the **WID** digits. Since the bubble that is fi
 The next bubble that is read is the **grant permission** bubble. We simply check if the bubble is at least a 7 darkness. More info is on this page under **Characters**: https://github.com/prometheus1994/scantron-dev/wiki/Raw-Scantron-Data-Explanation<br />
 The **test version** and **sheet number** bubbles are determined by which of the available bubbles is the darkest. The are selected simply from their coordinates, which follow the [orientation of the Scantron card](https://github.com/prometheus1994/scantron-dev/wiki/Raw-Scantron-Data-Explanation).<br />
 The **answer** bubbles are added to the answers array by adding any column A bubbles in order from questions 1-50 into the 0 index of answers[], then adding any column B bubbles in order from questions 1-50 to the 1 index of answers[], etc. The for loops are difficult to follow because the indexing of the card is strange due to its orientation and the way it is read in from the Scantron machine. By knowing the order in which they are read, it should be more legible. There is a conditional in this loop because the first five questions are in lines that only have 5 characters in them rather than 15.<br />
+
+### GetDarkestBubble()
+This method takes in 3 or 5 ascii digits and determines which one is higher. If no bubble is clearly the highest number, a dash is returned.
+
+### ToString()
+This method formats all of the Student info to be written to the [output data file](https://github.com/prometheus1994/scantron-dev/wiki/Output-Data-File-Format).
