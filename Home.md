@@ -1,6 +1,6 @@
 # Kansas State University IT Help Desk Scantron Wiki
 
-This wiki contains an explanation on how this program interacts with the scantron machines at the K-State IT Help Desk.
+This wiki contains an explanation on how this program interacts with the scantron machines at the Kansas State IT Help Desk.
 
 ### Architecture
 
