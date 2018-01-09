@@ -4,7 +4,7 @@ This wiki contains an explanation on how this program interacts with the scantro
 
 ### Architecture
 
-[Raw Scantron Data Format](https://github.com/prometheus1994/scantron-dev/wiki/Raw-Scantron-Data-Format)
+[Raw Scantron Data Explanation](https://github.com/prometheus1994/scantron-dev/wiki/Raw-Scantron-Data-Explanation)
 
 [Output Data File Format](https://github.com/prometheus1994/scantron-dev/wiki/Data-File-Format)
 
