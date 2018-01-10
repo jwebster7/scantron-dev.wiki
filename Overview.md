@@ -1,4 +1,4 @@
-This is a brief overview of the work flow of translating Scantron cards to inputting the grades in to Canvas.
+This is a very brief overview of the work flow of translating Scantron cards to inputting the grades in to Canvas.
 
 1. The Scantron machine scans the cards and outputs the data to the computer.
 
