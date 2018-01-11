@@ -1,4 +1,4 @@
-This page details the way the final output file is formatted to be uploaded to Canvas. Below is the example Scantron card's final output data.
+<p>This page details the way the final output file is formatted to be uploaded to Canvas. Below is the example Scantron card's final output data.</p>
 
  814537609, 211--,5, '    5    5    5    5    5    5    5    5    5    5'
           ,      ,4, '4  4    4    4    4    4    4    4    4    4    4 '
@@ -6,7 +6,7 @@ This page details the way the final output file is formatted to be uploaded to C
           ,      ,2, ' 2    2    2    2    2    2    2    2    2    2   '
           ,      ,1, '1    1    1    1    1    1    1    1    1    1    '
 
-The first 9 digits at the start are the student's WID. After the first comma, in order, are the test version, sheet number, grant permission bubble, unused, and unused.<br />
-The column after the second comma are the answer options where 1 = A, 2 = B, 3 = C, 4 = D, and 5 = E.<br />
-The numbers after the third comma and between the single quotes are which of the 50 questions, in order, are marked with each answer options. The easiest way to visualize this on the card is to rotate the final output data clockwise by 90 degrees. This way the columns match up with the bubbles on the Scantron card, which is easily shown by looking at the first question that has answers A and D marked.<br />
-This is the way our current Canvas API translates data to take the quizzes for the students. Why numbers are used instead of letters in the A-E column and why the answers have to be marked with the numbers 1-5 instead of just a single character is unknown to us who developed this program.
+<p>The first 9 digits at the start are the student's WID. After the first comma, in order, are the test version, sheet number, grant permission bubble, unused, and unused.</p>
+<p>The column after the second comma are the answer options where 1 = A, 2 = B, 3 = C, 4 = D, and 5 = E.</p>
+<p>The numbers after the third comma and between the single quotes are which of the 50 questions, in order, are marked with each answer options. The easiest way to visualize this on the card is to rotate the final output data clockwise by 90 degrees. This way the columns match up with the bubbles on the Scantron card, which is easily shown by looking at the first question that has answers A and D marked.</p>
+<p>This is the way our current Canvas API translates data to take the quizzes for the students. Why numbers are used instead of letters in the A-E column and why the answers have to be marked with the numbers 1-5 instead of just a single character is unknown to us who developed this program.</p>
