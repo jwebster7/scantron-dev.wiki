@@ -19,8 +19,7 @@ This string stores what version of this test the student took.
 This string stores what sheet number the given Scantron card is. Sheet number 1 contains questions 1-50, sheet number 2 contains questions 51-100, etc. The vast majority of exams only use one card. The way Canvas reads in more than 50 questions for a student is by checking this number, so if the quiz on Canvas only has 50 questions and this number is 2 or higher, the quiz won't be filled out at all for this student.
 
 ### answers
-This array of strings holds the answers formatted in a way for the data file to be written correctly. [Format Details](https://github.com/prometheus1994/scantron-dev/wiki/Data-File-Format)
-
+This array of strings holds the answers formatted in a way for the data file to be written correctly.
 
 ## Methods
 
@@ -39,21 +38,21 @@ This method has a loop that runs while there are any #'s in the data string. Whe
 
 ### Format()
 This method removes any unusable sections of the data string. More details one which parts are extraneous can be found [here](https://github.com/prometheus1994/scantron-dev/wiki/Raw-Scantron-Data-Explanation).<br />
-This method splits raw_student_data into a list rather than into an array, because of a list's Remove() method.<br>
-The top two lines are removed. When the topmost/lowest index of a list is removed, the remaining elements of a list are shifted, so the 0 index is removed twice.<br />
-The **WID** section trims down to the 0 bubble for all 9 available WID digits, which ends up being 10 characters long for each line.<br />
-The **grant permission**, **test version**, **sheet number**, and **first five questions** section is trimmed down to the rightmost bubbles in each of the 5 lines in this sections. This results in staggered line length, where the first and fifth lines are 11 characters long, the second and fourth lines are 8 characters long, and the third line is 14 characters long.<br />
-The section containing questions 6-50 is simply trimmed down to the rightmost bubbles, which is 15 character long.<br />
+This method splits raw_student_data into a list rather than into an array, because of a list's Remove() method.<br /><br />
+The top two lines are removed. When the topmost/lowest index of a list is removed, the remaining elements of a list are shifted, so the 0 index is removed twice.<br /><br />
+The **WID** section trims down to the 0 bubble for all 9 available WID digits, which ends up being 10 characters long for each line.<br /><br />
+The **grant permission**, **test version**, **sheet number**, and **first five questions** section is trimmed down to the rightmost bubbles in each of the 5 lines in this sections. This results in staggered line length, where the first and fifth lines are 11 characters long, the second and fourth lines are 8 characters long, and the third line is 14 characters long.<br /><br />
+The section containing questions 6-50 is simply trimmed down to the rightmost bubbles, which is 15 character long.<br /><br />
 At the end of this method the card lines are joined again into the raw_student_data string.
 
 ### TranslateData()
 This method takes the uncompressed, trimmed data and assigns it to the fields in this class.<br />
-This method splits the raw_student_data into card lines similar to Format(), but the splitter is "," instead of "$".<br />
-The convenient part of storing the data as strings is not only is it relatively easy to read, but it also acts as a two-dimensional array since strings are essentially character arrays.<br />
-The first bubbles to be read are the **WID** digits. Since the bubble that is filled is represented as an F or an E, we use the index of this character to find the proper digit. The issue with reading these digits in is that the digits are in reverse order due to the [orientation of the Scantron card](https://github.com/prometheus1994/scantron-dev/wiki/Raw-Scantron-Data-Explanation). So to keep the code legible and clean we reverse the order of these bubbles and take the darkest one with the Max() function (since A-F are read as higher ascii numbers than 0-9).<br />
-The next bubble that is read is the **grant permission** bubble. We simply check if the bubble is at least a 7 darkness. More info is on this page under **Characters**: https://github.com/prometheus1994/scantron-dev/wiki/Raw-Scantron-Data-Explanation<br />
-The **test version** and **sheet number** bubbles are determined by which of the available bubbles is the darkest by casting the darkness character to an ascii digit. The are selected simply from their coordinates, which follow the [orientation of the Scantron card](https://github.com/prometheus1994/scantron-dev/wiki/Raw-Scantron-Data-Explanation).<br />
-The **answer** bubbles are added to the answers array by adding any column A bubbles in order from questions 1-50 into the 0 index of answers[], then adding any column B bubbles in order from questions 1-50 to the 1 index of answers[], etc. The for loops are difficult to follow because the indexing of the card is strange due to its orientation and the way it is read in from the Scantron machine. By knowing the order in which they are read, it should be more legible. There is a conditional in this loop because the first five questions are in lines that only have 5 characters in them rather than 15.<br />
+This method splits the raw_student_data into card lines similar to Format(), but the splitter is "," instead of "$".<br /><br />
+The convenient part of storing the data as strings is not only is it relatively easy to read, but it also acts as a two-dimensional array since strings are essentially character arrays.<br /><br />
+The first bubbles to be read are the **WID** digits. Since the bubble that is filled is represented as an F or an E, we use the index of this character to find the proper digit. The issue with reading these digits in is that the digits are in reverse order due to the [orientation of the Scantron card](https://github.com/prometheus1994/scantron-dev/wiki/Raw-Scantron-Data-Explanation). So to keep the code legible and clean we reverse the order of these bubbles and take the darkest one with the Max() function (since A-F are read as higher ascii numbers than 0-9).<br /><br />
+The next bubble that is read is the **grant permission** bubble. We simply check if the bubble is at least a 7 darkness. More info is on this page under **Characters**: https://github.com/prometheus1994/scantron-dev/wiki/Raw-Scantron-Data-Explanation<br /><br />
+The **test version** and **sheet number** bubbles are determined by which of the available bubbles is the darkest by casting the darkness character to an ascii digit. The are selected simply from their coordinates, which follow the [orientation of the Scantron card](https://github.com/prometheus1994/scantron-dev/wiki/Raw-Scantron-Data-Explanation).<br /><br />
+The **answer** bubbles are added to the answers array by adding any column A bubbles in order from questions 1-50 into the 0 index of answers[], then adding any column B bubbles in order from questions 1-50 to the 1 index of answers[], etc. The for loops are difficult to follow because the indexing of the card is strange due to its orientation and the way it is read in from the Scantron machine. By knowing the order in which they are read, it should be more legible. There is a conditional in this loop because the first five questions are in lines that only have 5 characters in them rather than 15.<br /><br />
 
 ### GetDarkestBubble()
 This method takes in 3 or 5 ascii digits and determines which one is higher. If no bubble is clearly the highest number, a dash is returned.
