@@ -1,8 +1,8 @@
-# K-State University IT Help Desk Scantron Wiki
+<h1> K-State University IT Help Desk Scantron Wiki </h1>
 
-This wiki contains an explanation on how this program interacts with the scantron machines at the Kansas State IT Help Desk.
+<p>This wiki contains an explanation on how this program interacts with the scantron machines at the Kansas State IT Help Desk.</p>
 
-### Architecture
+<h3> Architecture </h3>
 
 [Overview](https://github.com/prometheus1994/scantron-dev/wiki/Overview)
 
@@ -10,7 +10,7 @@ This wiki contains an explanation on how this program interacts with the scantro
 
 [Output Data File Format](https://github.com/prometheus1994/scantron-dev/wiki/Output-Data-File-Format)
 
-### Classes
+<h3> Classes </h3>
 
 [Program.cs](https://github.com/prometheus1994/scantron-dev/wiki/Program.cs)
 
