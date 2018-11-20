@@ -34,19 +34,19 @@ Character specified on the Scantron machine's configuration sheet denoting [comp
 
 ### TestVersion
 
-Returns test_version field, but returns 1 if test_version is 0. If a student does not fill in a test version, 0 is the default given by GetDarkestBubble() in this class.
+Gets and sets test_version field, but returns 1 if test_version is 0. If a student does not fill in a test version, 0 is the default given by GetDarkestBubble() in this class.
 
 ### WID
 
-Returns wid field.
+Gets and sets the wid field.
 
 ### SheetNumber
 
-Returns sheet_number field, but returns 1 if test_version is 0. If a student does not fill in a sheet number, 0 is the default given by GetDarkestBubble() in this class.
+Gets and sets sheet_number field, but returns 1 if test_version is 0. If a student does not fill in a sheet number, 0 is the default given by GetDarkestBubble() in this class.
 
 ### Response
 
-Returns response field.
+Gets the response field.
 
 
 ## Methods
