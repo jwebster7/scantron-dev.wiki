@@ -18,6 +18,12 @@
 
 [GUI.cs](https://github.com/prometheus1994/scantron-dev/wiki/GUI.cs)
 
+[Grader.cs](https://github.com/prometheus1994/scantron-dev/wiki/Grader.cs)
+
 [Card.cs](https://github.com/prometheus1994/scantron-dev/wiki/Card.cs)
 
-[Grader.cs](https://github.com/prometheus1994/scantron-dev/wiki/Grader.cs)
+[Student.cs](https://github.com/prometheus1994/scantron-dev/wiki/Student.cs)
+
+[Question.cs](https://github.com/prometheus1994/scantron-dev/wiki/Question.cs)
+
+[Scanner.cs](https://github.com/prometheus1994/scantron-dev/wiki/Scanner.cs)
