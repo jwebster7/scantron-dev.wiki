@@ -14,6 +14,8 @@
 
 [Program.cs](https://github.com/prometheus1994/scantron-dev/wiki/Program.cs)
 
-[Scantron.cs](https://github.com/prometheus1994/scantron-dev/wiki/SCantron.cs)
+[Scantron.cs](https://github.com/prometheus1994/scantron-dev/wiki/Scantron.cs)
+
+[GUI.cs](https://github.com/prometheus1994/scantron-dev/wiki/GUI.cs)
 
 [Card.cs](https://github.com/prometheus1994/scantron-dev/wiki/Card.cs)
