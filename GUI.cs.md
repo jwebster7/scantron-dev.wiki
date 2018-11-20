@@ -35,9 +35,35 @@ The two initialization methods set up the controls and instructions.
 Takes a string and displays it with a MessageBox. This method exists so any classes that have a GUI object can create MessagesBoxes.
 
 ### InitializeControls()
-Finds and instantiates all controls to their objects in the program. There does not appear to be an easier way to access and instantiate these objects other than just listing them all.
+Finds and instantiates all controls to their objects in the program.<br />
+There does not appear to be an easier way to access and instantiate these objects other than just listing them all.
 
 ### InitializeInstructionText()
-Set the text of all the instruction boxes in the program. Editing the text field in the Windows Form designer would not be reasonable with the amount of text needed.
+Set the text of all the instruction boxes in the program.<br />
+Editing the text field in the Windows Form designer would not be reasonable with the amount of text needed.
+
+### Reset()
+Resets all applicable fields and objects in the program.<br />
+This is a list of things that need to be changed back to empty, 0, 1, etc.<br />
+Anything new that should be reset when the user is done can be appended here.
+
+### StartContinue()
+If the user is grading in the program, this method switches to the Answer Key tab.<br />
+Otherwise, it switches to the Scan tab.
+
+### AnswerKeyContinue()
+Switches to the Scan tab.
+
+### ScanContinue()
+If the user is grading in the program, this method switches to the Grade tab.<br />
+Otherwise, it switches to the Create File tab.
+
+### GradeContinue()
+Switches to the Create File tab.
 
 ### Ready()
+Opens the serial port to read data from the Scantron machine.<br />
+The user needs to make an answer key before they can ready the [scanner](https://github.com/prometheus1994/scantron-dev/wiki/Scanner.cs).
+
+### Done()
+Closes the serial port, gets the raw cards from the [scanner](https://github.com/prometheus1994/scantron-dev/wiki/Scanner.cs), and updates the cards list shown to the user.
