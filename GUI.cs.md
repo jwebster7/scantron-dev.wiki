@@ -51,19 +51,33 @@ Anything new that should be reset when the user is done can be appended here.
 If the user is grading in the program, this method switches to the Answer Key tab.<br />
 Otherwise, it switches to the Scan tab.
 
+### UseScantronCard()
+Readies the [scanner](https://github.com/prometheus1994/scantron-dev/wiki/Scanner.cs) to receive data from the Scantron machine.
+
+### DoneScanning()
+Closes the serial port and converts the raw cards to the answer key form.
+
 ### AnswerKeyContinue()
 Switches to the Scan tab.
-
-### ScanContinue()
-If the user is grading in the program, this method switches to the Grade tab.<br />
-Otherwise, it switches to the Create File tab.
 
 ### GradeContinue()
 Switches to the Create File tab.
 
 ### Ready()
-Opens the serial port to read data from the Scantron machine.<br />
-The user needs to make an answer key before they can ready the [scanner](https://github.com/prometheus1994/scantron-dev/wiki/Scanner.cs).
+Readies the [scanner](https://github.com/prometheus1994/scantron-dev/wiki/Scanner.cs) to receive data from the Scantron machine, but requires the user to make an answer key first.
 
 ### Done()
 Closes the serial port, gets the raw cards from the [scanner](https://github.com/prometheus1994/scantron-dev/wiki/Scanner.cs), and updates the cards list shown to the user.
+
+### SaveChanges()
+Saves the changes the user has made in the CardListTextBox.<br />
+The user can't save changes if there are no cards.<br />
+The user is not allowed to delete the non-number text in the textbox.
+
+### ScanContinue()
+If the user is grading in the program, this method switches to the Grade tab.<br />
+Otherwise, it switches to the Create File tab.
+
+### TestData()
+Populates raw_cards with test data and updates the card list display.
+
