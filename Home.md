@@ -16,4 +16,4 @@
 
 [Scantron.cs](https://github.com/prometheus1994/scantron-dev/wiki/SCantron.cs)
 
-[Student.cs](https://github.com/prometheus1994/scantron-dev/wiki/Student.cs)
+[Card.cs](https://github.com/prometheus1994/scantron-dev/wiki/Student.cs)
