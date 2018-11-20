@@ -51,17 +51,36 @@ Anything new that should be reset when the user is done can be appended here.
 If the user is grading in the program, this method switches to the Answer Key tab.<br />
 Otherwise, it switches to the Scan tab.
 
+### InstantiateAnswerKeyForm()
+Takes the answer key form TabControl and instantiates it to hold up to 3 versions and 250 questions per version.<br />
+The controls are created and set to invisible because creating new controls eventually reaches the limit of about 10000 controls that Windows Forms are able to handle.
+
+### UpdateNumberOfVersions()
+Updates the number of versions the exam has based on the versions NumericUpDown.
+
+### UpdateNumberOfQuestions()
+Updates the number of questions the exam has based on the questions NumericUpDown.
+
+### UpdateAllQuestionPoints()
+Changes the value in each of the points NumericUpDowns in the answer key form.
+
+### UpdateAllPartialCredit()
+Checks or unchecks all of the partial credit checkboxes in the answer key form.
+
+### UpdateAnswerKey()
+Updates the answer key form to show the specified number of question panels and version tabs.
+
 ### UseScantronCard()
 Readies the [scanner](https://github.com/prometheus1994/scantron-dev/wiki/Scanner.cs) to receive data from the Scantron machine.
 
 ### DoneScanning()
-Closes the serial port and converts the raw cards to the answer key form.
+Closes the serial port and converts the raw cards to the checkboxes in the answer key form.
+
+### CreateAnswerKey()
+Creates the answer key from the answer key form.
 
 ### AnswerKeyContinue()
 Switches to the Scan tab.
-
-### GradeContinue()
-Switches to the Create File tab.
 
 ### Ready()
 Readies the [scanner](https://github.com/prometheus1994/scantron-dev/wiki/Scanner.cs) to receive data from the Scantron machine, but requires the user to make an answer key first.
@@ -70,9 +89,12 @@ Readies the [scanner](https://github.com/prometheus1994/scantron-dev/wiki/Scanne
 Closes the serial port, gets the raw cards from the [scanner](https://github.com/prometheus1994/scantron-dev/wiki/Scanner.cs), and updates the cards list shown to the user.
 
 ### SaveChanges()
-Saves the changes the user has made in the CardListTextBox.<br />
+Saves the changes the user has made in the uxCardListTextBox.<br />
 The user can't save changes if there are no cards.<br />
 The user is not allowed to delete the non-number text in the textbox.
+
+### UpdateCardList()
+Takes the text in uxCardListTextBox and updates the cards list in the [grader](https://github.com/prometheus1994/scantron-dev/wiki/Grader.cs).
 
 ### ScanContinue()
 If the user is grading in the program, this method switches to the Grade tab.<br />
@@ -81,3 +103,34 @@ Otherwise, it switches to the Create File tab.
 ### TestData()
 Populates raw_cards with test data and updates the card list display.
 
+### GradeStudents()
+Tells the [grader](https://github.com/prometheus1994/scantron-dev/wiki/Grader.cs) to grade the students.<br />
+Adds the students to the student display.
+
+### InstantiateStudentDisplay()
+Creates the controls in the student display and sets the to invisible.<br />
+
+### DispayStudent()
+Uses the student display for the selected student.<br />
+This method makes controls in the student display visible according to the selected student.
+
+### SelectStudents()
+Changes which student is displayed based on student selector.
+
+### PreviousStudent()
+Iterates the student selector backwards.
+
+### NextStudent()
+Iterates the student selector forwards.
+
+### GradeContinue()
+Switches to the Create File tab.
+
+### WriteFile()
+Writes a file based on the output selected by the user.<br />
+The gradebook method creates a .csv file that is [uploaded directly to the Canvas gradebook](https://community.canvaslms.com/docs/DOC-12786-415255013).<br />
+The single and multiple answer methods create .txt files for use with the [Scantron tool](https://k-state.instructure.com/courses/40000).
+
+### Finish()
+Method for the Finish button at the end.<br />
+Switches to the Start tab and uses Reset().
