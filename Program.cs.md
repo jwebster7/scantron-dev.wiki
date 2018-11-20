@@ -1,1 +1,1 @@
-This class was generated with the Visual Studio Windows Form Application template. It simply instantiates a Scantron object and runs the program.
+This class was generated with the Visual Studio Windows Form Application template. It instantiates the program's objects and handles all click events.
