@@ -16,6 +16,20 @@ A list of Questions holding the student's responses, totaled from all of their c
 
 ## Properties
 
+### WID
+Gets the WID field.<br />
+Any modifications are done on the individual cards.
 
+### TestVersion
+Gets the test_version field.<br />
+Any modifications are done on the individual cards.
+
+### Cards
+Gets the cards field.
+
+### Response
+Gets the response field.
 
 ## Methods
+
+### Student()
