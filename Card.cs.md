@@ -19,7 +19,7 @@ This int stores what version of this test the student took.
 This int stores what sheet number the given Scantron card is. Sheet number 1 contains questions 1-50, sheet number 2 contains questions 51-100, etc. The vast majority of exams only use one card. The way Canvas reads in more than 50 questions for a student is by checking this number, so if the quiz on Canvas only has 50 questions and this number is 2 or higher, the quiz won't be filled out at all for this student.
 
 ### response
-This array of [Questions](https://github.com/prometheus1994/scantron-dev/wiki/Question.cs) holds the bubbles filled out on this card.
+A list of [Questions](https://github.com/prometheus1994/scantron-dev/wiki/Question.cs) holding the bubbles filled out on this card.
 
 ### front_of_card_symbol
 Character denoted the line following it is located on the front of the card.
