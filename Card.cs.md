@@ -1,4 +1,4 @@
-This class holds data for an individual student. This is also where the data translation takes place so its fields don't have to be accessed by other classes.
+This class holds data for an individual card. This is also where the data translation takes place.
 
 
 ## Fields
