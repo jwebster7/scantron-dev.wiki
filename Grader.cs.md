@@ -22,4 +22,16 @@ List of strings containing any incomplete/incorrect WIDs read by the scanner.
 
 ## Properties
 
+### Cards
+Gets the cards field.
+
+### Students
+Gets the students field.
+
+### AnswerKey
+Gets and set the answer_key field.
+
+### PartialWIDs
+Gets the partial_wids field.
+
 ## Methods
