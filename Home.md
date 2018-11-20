@@ -19,3 +19,5 @@
 [GUI.cs](https://github.com/prometheus1994/scantron-dev/wiki/GUI.cs)
 
 [Card.cs](https://github.com/prometheus1994/scantron-dev/wiki/Card.cs)
+
+[Grader.cs](https://github.com/prometheus1994/scantron-dev/wiki/Grader.cs)
