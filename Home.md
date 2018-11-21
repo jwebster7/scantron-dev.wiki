@@ -8,7 +8,7 @@
 
 [Raw Scantron Data Explanation](https://github.com/prometheus1994/scantron-dev/wiki/Raw-Scantron-Data-Explanation)
 
-[Output Data File Format](https://github.com/prometheus1994/scantron-dev/wiki/Output-Data-File-Format)
+[Output File Format](https://github.com/prometheus1994/scantron-dev/wiki/Output-File-Format)
 
 <h3> Classes </h3>
 
